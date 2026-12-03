@@ -7,7 +7,7 @@ pub mod keys;
 
 use std::path::{Path, PathBuf};
 
-pub const VERSION: &str = "0.1.0";
+pub const VERSION: &str = "0.2.0";
 pub const YEAR: u32 = 2026;
 pub const AUTHORS: &str = "LT & Claude";
 pub const APP_ID: &str = "openblade-synapse";

@@ -472,7 +472,7 @@ dependencies = [
 
 [[package]]
 name = "daemon"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "indexmap",
  "ksni",
@@ -482,7 +482,6 @@ dependencies = [
  "serde",
  "serde_json",
  "ureq",
- "zbus",
 ]
 
 [[package]]
@@ -674,7 +673,7 @@ dependencies = [
 
 [[package]]
 name = "gui"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "cxx",
  "cxx-qt",
@@ -850,7 +849,7 @@ dependencies = [
 
 [[package]]
 name = "obcore"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "indexmap",
  "serde_json",

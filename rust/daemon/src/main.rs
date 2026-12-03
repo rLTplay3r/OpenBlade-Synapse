@@ -1,5 +1,5 @@
 //! OpenBlade-Synapse (the program you start): always-running part, no Qt.
-//! Owns profiles, OpenRazer, remapping, macros and the tray; the window (openblade-synapse) is a thin
+//! Owns profiles, the mouse (hidraw), remapping, macros and the tray; the window (openblade-synapse) is a thin
 //! client (openblade-synapse-gui) that talks to it over a Unix socket (JSON lines) and only runs while it is open.
 
 mod app;

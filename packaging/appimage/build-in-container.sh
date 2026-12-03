@@ -22,7 +22,7 @@ cat > /tmp/openblade-synapse.desktop <<DESKTOP
 [Desktop Entry]
 Type=Application
 Name=OpenBlade-Synapse
-Comment=Razer mouse settings (OpenRazer)
+Comment=Razer mouse settings
 Exec=OpenBlade-Synapse
 Icon=openblade-synapse
 Terminal=false
@@ -49,7 +49,7 @@ for d in wayland-graphics-integration-client wayland-shell-integration wayland-d
 done
 
 echo "==> [3/3] Packing the AppImage"
-OUT="/out/OpenBlade-Synapse-v$VERSION-x86_64.AppImage"
+OUT="/out/OpenBlade-Synapse-v$VERSION-usb-hid-x86_64.AppImage"
 ARCH=x86_64 appimagetool-x86_64.AppImage --no-appstream --runtime-file /opt/tools/runtime-x86_64 "$APPDIR" "$OUT.tmp"
 mv -f "$OUT.tmp" "$OUT"
 echo "==> $OUT ($(du -h "$OUT" | cut -f1))"

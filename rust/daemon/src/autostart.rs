@@ -37,7 +37,7 @@ pub fn desktop_entry(hidden: bool) -> String {
         std::env::current_exe().map(|p| p.display().to_string()).unwrap_or_else(|_| "OpenBlade-Synapse".into())
     });
     format!(
-        "[Desktop Entry]\nType=Application\nName=OpenBlade-Synapse\nComment=Razer mouse settings (OpenRazer)\n\
+        "[Desktop Entry]\nType=Application\nName=OpenBlade-Synapse\nComment=Razer mouse settings\n\
          Exec=\"{exe}\"{}\nIcon={}\nTerminal=false\nCategories=Settings;HardwareSettings;\nStartupWMClass=openblade-synapse\n",
         if hidden { " --hidden" } else { "" },
         icon()

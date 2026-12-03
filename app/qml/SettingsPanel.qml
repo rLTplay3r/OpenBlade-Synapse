@@ -79,8 +79,9 @@ ChamferPanel {
     Column {
         x: 780; y: 76
         spacing: 14
-        InfoRow { label: "OpenRazer"; value: backend.daemonError === "" ? i18n.s.connected : backend.daemonError
-                  valueColor: backend.daemonError === "" ? Theme.green : Theme.danger }
+        InfoRow { label: i18n.s.mouse_access
+                  value: backend.daemonError !== "" ? backend.daemonError : backend.connected ? i18n.s.connected : i18n.s.not_connected
+                  valueColor: backend.daemonError !== "" ? Theme.danger : backend.connected ? Theme.green : Theme.textDim }
         InfoRow { label: i18n.s.st_device; value: backend.connected ? backend.deviceName : i18n.s.not_connected }
         InfoRow { label: i18n.s.st_firmware; value: backend.firmware || "—" }
         InfoRow { label: i18n.s.st_remap; value: backend.remapError !== "" ? backend.remapError

@@ -1,10 +1,9 @@
 [package]
 name = "daemon"
-version = "0.1.0"
+version = "0.2.0"
 edition = "2024"
 
 [dependencies]
-zbus = "5"
 obcore = { path = "../obcore" }
 ksni = { version = "0.3.7", default-features = false, features = ["blocking", "async-io"] }
 libc = "0.2.191"

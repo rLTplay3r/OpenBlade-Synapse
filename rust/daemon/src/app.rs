@@ -127,7 +127,7 @@ impl App {
         r.clamp(MIN_DPI as i64, self.max_dpi() as i64) as u32
     }
     /// Run a write against the mouse; toasts on failure. Never writes in OB_FAKE_PID preview mode.
-    fn device_call(&mut self, f: impl FnOnce(&mut Razer, &str) -> zbus::Result<()>) -> bool {
+    fn device_call(&mut self, f: impl FnOnce(&mut Razer, &str) -> std::io::Result<()>) -> bool {
         let Some(serial) = self.serial() else { return false };
         if self.fake_pid.is_some() {
             return true;
@@ -151,6 +151,11 @@ impl App {
         let serials = self.razer.scan(|e| i18n.t("daemon_error", &[&e]));
         let db = &self.db;
         let mut devs: Vec<DeviceInfo> = serials.iter().map(|s| self.razer.describe(s, |p| db.is_mouse_pid(p))).collect();
+        for d in devs.iter_mut().filter(|d| d.supported) {
+            let m = db.model(d.pid, &d.name);
+            d.name = m.name;
+            d.image = m.image;
+        }
         if let (Some(fake), Some(first)) = (self.fake_pid, devs.first_mut()) {
             let m = self.db.model(Some(fake), "");
             first.pid = Some(fake);
@@ -278,7 +283,8 @@ impl App {
         }
         if now >= self.next_watch {
             self.next_watch = now + Duration::from_millis(4000);
-            if self.devices.is_empty() {
+            // mouse plugged in, unplugged or re-enumerated
+            if self.devices.is_empty() || self.razer.changed() {
                 self.rescan();
                 if !self.devices.is_empty() {
                     self.apply_profile(true);
