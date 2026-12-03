@@ -10,7 +10,8 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/rLTplay3r/OpenBlade-Synapse/releases/latest"><b>Download</b></a> ·
+  <a href="https://github.com/rLTplay3r/OpenBlade-Synapse/releases/tag/v0.1.0"><b>Download</b></a> ·
+  <a href="#two-variants">Two variants</a> ·
   <a href="#install">Install</a> ·
   <a href="#troubleshooting">Troubleshooting</a> ·
   <a href="#build-from-source">Build from source</a> ·
@@ -21,6 +22,21 @@
 
 > **Unofficial.** OpenBlade-Synapse is not affiliated with, endorsed by or a product of Razer Inc.
 > “Razer”, “Synapse” and product names are trademarks of Razer Inc.
+
+## Two variants
+
+| | **OpenRazer** – this branch (`main`) | **USB HID** – branch [`usb-hid`](https://github.com/rLTplay3r/OpenBlade-Synapse/tree/usb-hid) |
+|---|---|---|
+| Talks to the mouse | through the OpenRazer driver and daemon | directly over USB HID (`/dev/hidraw`) |
+| Kernel module | `razermouse` (built with DKMS) | none |
+| Secure Boot | the module must be signed (MOK key) | nothing to sign |
+| Anti-cheat (EAC) | games that reject self-enrolled MOK keys may refuse to run | works – no self-enrolled MOK key |
+| Setup | OpenRazer packages + `plugdev` group + reboot | one udev rule |
+| Download | [v0.1.0 – OpenRazer](https://github.com/rLTplay3r/OpenBlade-Synapse/releases/tag/v0.1.0) | [v0.2.0 – USB HID](https://github.com/rLTplay3r/OpenBlade-Synapse/releases/tag/v0.2.0-usb-hid) |
+
+Both have the same window, profiles, button remapping and macros. **Use one of them, not both.**
+If you use Secure Boot or play games with Easy Anti-Cheat, the **USB HID** variant is the easier choice – see its
+[README](https://github.com/rLTplay3r/OpenBlade-Synapse/tree/usb-hid#install).
 
 ## Features
 
@@ -145,7 +161,7 @@ On NixOS the group is `openrazer` instead of `plugdev`.
 A single file that brings its own Qt 6.11, so it also runs on older distributions (glibc ≥ 2.35: Ubuntu 22.04+,
 Linux Mint 21+, Pop!_OS 22.04+, Debian 12+, …).
 
-1. Download `OpenBlade-Synapse-<version>-x86_64.AppImage` from [**Releases**](https://github.com/rLTplay3r/OpenBlade-Synapse/releases/latest).
+1. Download `OpenBlade-Synapse-<version>-x86_64.AppImage` from the [**v0.1.0 release**](https://github.com/rLTplay3r/OpenBlade-Synapse/releases/tag/v0.1.0).
 2. Make it executable: right-click → *Properties* → *Executable*, or `chmod +x OpenBlade-Synapse-*.AppImage`.
 3. Double-click it. On its first start it adds itself to the application menu.
 
@@ -158,7 +174,7 @@ To remove it, delete the file (and `~/.local/share/applications/openblade-synaps
 
 If you prefer a plain folder, the same release also has `OpenBlade-Synapse-<version>-linux-x86_64.tar.gz`:
 
-1. Download it from [**Releases**](https://github.com/rLTplay3r/OpenBlade-Synapse/releases/latest) and extract it anywhere (e.g. `~/Applications`).
+1. Download it from the [**v0.1.0 release**](https://github.com/rLTplay3r/OpenBlade-Synapse/releases/tag/v0.1.0) and extract it anywhere (e.g. `~/Applications`).
 2. Run `install.sh` in the extracted folder once – it adds **OpenBlade-Synapse** to your application menu
    (no root needed; the program stays in that folder). Or just double-click `OpenBlade-Synapse`.
 
